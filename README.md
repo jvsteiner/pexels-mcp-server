@@ -17,6 +17,38 @@ A Model Context Protocol (MCP) server that provides access to the Pexels API, al
 - Node.js 18 or higher
 - A Pexels API key (get one at [https://www.pexels.com/api/](https://www.pexels.com/api/))
 
+## Quick Start with npx
+
+You can run this MCP server directly with npx without any installation:
+
+```bash
+npx pexels-mcp-server --api-key YOUR_PEXELS_API_KEY
+```
+
+Or set the API key as an environment variable:
+
+```bash
+PEXELS_API_KEY=YOUR_PEXELS_API_KEY npx pexels-mcp-server
+```
+
+### Command Line Options
+
+- `--api-key, -k <key>`: Pexels API key (required)
+- `--help, -h`: Show help message
+
+### Usage Examples
+
+```bash
+# Using command line argument
+npx pexels-mcp-server --api-key abc123def456
+
+# Using environment variable
+PEXELS_API_KEY=abc123def456 npx pexels-mcp-server
+
+# Get help
+npx pexels-mcp-server --help
+```
+
 ## Local Development
 
 1. Clone the repository

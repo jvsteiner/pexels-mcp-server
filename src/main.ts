@@ -1,3 +1,5 @@
+#!/usr/bin/env node
+
 import {
   McpServer,
   ResourceTemplate,
@@ -9,14 +11,60 @@ import fs from "fs/promises";
 import path from "path";
 import fetch from "node-fetch";
 
+// Parse command line arguments
+function parseArgs() {
+  const args = process.argv.slice(2);
+  let apiKey = process.env.PEXELS_API_KEY;
+  
+  for (let i = 0; i < args.length; i++) {
+    const arg = args[i];
+    if (arg === '--api-key' || arg === '-k') {
+      apiKey = args[i + 1];
+      i++; // Skip next argument since it's the API key value
+    } else if (arg?.startsWith('--api-key=')) {
+      apiKey = arg.split('=')[1];
+    } else if (arg === '--help' || arg === '-h') {
+      console.log(`
+Pexels MCP Server
+
+Usage:
+  npx pexels-mcp-server [options]
+
+Options:
+  --api-key, -k <key>    Pexels API key (required)
+  --help, -h             Show this help message
+
+Environment Variables:
+  PEXELS_API_KEY         Pexels API key (alternative to --api-key)
+
+Examples:
+  npx pexels-mcp-server --api-key YOUR_API_KEY
+  PEXELS_API_KEY=YOUR_API_KEY npx pexels-mcp-server
+      `);
+      process.exit(0);
+    }
+  }
+  
+  if (!apiKey) {
+    console.error('Error: Pexels API key is required.');
+    console.error('Use --api-key <key> or set PEXELS_API_KEY environment variable.');
+    console.error('Run with --help for more information.');
+    process.exit(1);
+  }
+  
+  return { apiKey };
+}
+
+const { apiKey } = parseArgs();
+
 // Create an MCP server
 const server = new McpServer({
   name: "PexelsMCP",
   version: "1.0.0",
 });
 
-// Initialize Pexels service - API key should be provided via environment variable PEXELS_API_KEY
-const pexelsService = new PexelsService();
+// Initialize Pexels service with the provided API key
+const pexelsService = new PexelsService(apiKey);
 
 // --- Photo API Tools ---
 
